@@ -6,6 +6,7 @@ import { AiOrderingSection } from './components/commerce/AiOrderingSection';
 import { AuthModal } from './components/commerce/AuthModal';
 import { CartDrawer } from './components/commerce/CartDrawer';
 import { CheckoutConfirmModal } from './components/commerce/CheckoutConfirmModal';
+import { ConnectMcpSection } from './components/commerce/ConnectMcpSection';
 import { MenuModal } from './components/commerce/MenuModal';
 import { OAuthConsentPage } from './components/commerce/OAuthConsentPage';
 import { OrderTrackerModal } from './components/commerce/OrderTrackerModal';
@@ -253,6 +254,7 @@ function TwiggyAppShell() {
                 setActiveMenuRestaurantId(restaurantId)
               }
             />
+            <ConnectMcpSection />
           </>
         ) : (
           <>

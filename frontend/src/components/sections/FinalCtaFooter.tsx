@@ -148,6 +148,11 @@ export function FinalCtaFooter() {
                       Featured Dishes
                     </a>
                   </li>
+                  <li>
+                    <a href="#connect-mcp" className="transition-colors hover:text-[#F5F1E8]">
+                      Connect MCP
+                    </a>
+                  </li>
                 </>
               ) : (
                 <>

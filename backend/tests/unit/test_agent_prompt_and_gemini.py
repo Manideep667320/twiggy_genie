@@ -48,6 +48,8 @@ def test_build_system_instruction_includes_authoritative_profile_and_defenses() 
     assert "100 Jubilee Hills, Hyderabad" in prompt
     assert "<untrusted_catalog_text>" in prompt
     assert "requires_high_value_confirmation" in prompt
+    assert "UI-AWARE RESPONSE STYLE" in prompt
+    assert "whenever `preview_order` runs" in prompt
 
 
 def test_to_genai_contents_preserves_call_ids_and_chunking() -> None:

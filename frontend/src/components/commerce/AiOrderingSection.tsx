@@ -42,6 +42,10 @@ import {
   SpiceBadge,
   VegBadge,
 } from './commerceHelpers';
+import { FormattedGenieText } from './FormattedGenieText';
+
+const EXPLICIT_TEXT_QUERY_RE =
+  /\b(explain|compare|comparison|difference|why|allergen|policy|summarize|summary|list all|give me a list|bullets?|details|breakdown|break down|table|text only|in text|without cards|no cards)\b/i;
 
 export interface AiOrderingSectionProps {
   className?: string;
@@ -857,7 +861,23 @@ export function AiOrderingSection({
                 </p>
               </div>
             ) : (
-              messages.map((msg) => (
+              messages.map((msg, msgIndex) => {
+                const inlineCatalogCards =
+                  msg.role === 'assistant'
+                    ? renderInlineCatalogCards(msg.toolTraces)
+                    : null;
+                const hasCatalogCards = Boolean(inlineCatalogCards);
+                // Never collapse an assistant message when an order confirmation preview is attached.
+                const compactForCards = hasCatalogCards && !msg.confirmationPreview;
+                const prevUserText =
+                  msg.role === 'assistant' &&
+                  msgIndex > 0 &&
+                  messages[msgIndex - 1]?.role === 'user'
+                    ? messages[msgIndex - 1].text
+                    : '';
+                const preferText = EXPLICIT_TEXT_QUERY_RE.test(prevUserText);
+
+                return (
                 <div
                   key={msg.id}
                   className={`flex flex-col ${
@@ -957,9 +977,17 @@ export function AiOrderingSection({
                       </div>
                     )}
 
-                    {/* Assistant Text */}
+                    {/* Assistant / User Text */}
                     {msg.text && (
-                      <p className="whitespace-pre-wrap leading-relaxed">{msg.text}</p>
+                      msg.role === 'assistant' ? (
+                        <FormattedGenieText
+                          text={msg.text}
+                          hasCatalogCards={compactForCards}
+                          preferText={preferText}
+                        />
+                      ) : (
+                        <p className="whitespace-pre-wrap leading-relaxed">{msg.text}</p>
+                      )
                     )}
 
                     {msg.isStreaming && !msg.text && (
@@ -970,7 +998,7 @@ export function AiOrderingSection({
                     )}
 
                     {/* Inline Restaurant & Dish Cards from tool_result */}
-                    {renderInlineCatalogCards(msg.toolTraces)}
+                    {inlineCatalogCards}
 
                     {/* Inline Confirmation Required Summary */}
                     {msg.confirmationPreview && (
@@ -1019,7 +1047,8 @@ export function AiOrderingSection({
                     )}
                   </div>
                 </div>
-              ))
+                );
+              })
             )}
           </div>
 

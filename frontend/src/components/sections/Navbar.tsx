@@ -24,6 +24,7 @@ const AUTH_NAV_LINKS = [
   { label: 'Twiggy Genie', href: '#ai-assistant' },
   { label: 'Restaurants', href: '#restaurants' },
   { label: 'Dishes', href: '#featured' },
+  { label: 'Connect MCP', href: '#connect-mcp' },
 ] as const;
 
 export function Navbar({ onOpenOrderTracker }: NavbarProps = {}) {
