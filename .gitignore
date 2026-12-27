@@ -1,0 +1,26 @@
+# Environments & Secrets
+.env
+backend/.env
+frontend/.env
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+
+# Logs & Generated Reports (keep evals/reports/*.json only if explicitly tracked)
+*.log
+.DS_Store
+Thumbs.db

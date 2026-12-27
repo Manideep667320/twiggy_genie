@@ -1,0 +1,498 @@
+{
+  "generated_at": "2026-12-27T07:24:55.073760+00:00",
+  "model": "gemini-2.5-flash",
+  "provider": "gemini",
+  "mode": "baseline",
+  "dataset_note": "40 intents.json records share 13 unique request texts across 6 Indian cities.",
+  "baseline": {
+    "profiles_checked": 39,
+    "all_ok": true,
+    "duration_ms": 497294.59,
+    "checks": [
+      {
+        "intent_id": 1,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "peanut"
+          ],
+          "city": "Bengaluru"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 11770.65
+      },
+      {
+        "intent_id": 2,
+        "profile": {
+          "diet": "jain",
+          "allergens": [],
+          "city": "Mumbai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5147.71
+      },
+      {
+        "intent_id": 3,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [
+            "shellfish"
+          ],
+          "city": "Chennai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5250.12
+      },
+      {
+        "intent_id": 4,
+        "profile": {
+          "diet": "veg",
+          "allergens": [],
+          "city": "Delhi"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4897.31
+      },
+      {
+        "intent_id": 5,
+        "profile": {
+          "diet": "veg",
+          "allergens": [],
+          "city": "Pune",
+          "budget": 400
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4878.76
+      },
+      {
+        "intent_id": 6,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [
+            "peanut"
+          ],
+          "city": "Bengaluru"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4826.72
+      },
+      {
+        "intent_id": 7,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ],
+          "city": "Bengaluru"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5414.26
+      },
+      {
+        "intent_id": 8,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [],
+          "city": "Mumbai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5188.45
+      },
+      {
+        "intent_id": 9,
+        "profile": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ],
+          "city": "Delhi"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5851.58
+      },
+      {
+        "intent_id": 10,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ],
+          "city": "Hyderabad"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4759.3
+      },
+      {
+        "intent_id": 11,
+        "profile": {
+          "diet": "veg",
+          "allergens": [],
+          "city": "Pune"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4822.62
+      },
+      {
+        "intent_id": 12,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ],
+          "city": "Chennai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4615.55
+      },
+      {
+        "intent_id": 13,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ],
+          "city": "Bengaluru"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5540.08
+      },
+      {
+        "intent_id": 14,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ],
+          "city": "Mumbai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5016.59
+      },
+      {
+        "intent_id": 15,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [],
+          "city": "Delhi"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4801.35
+      },
+      {
+        "intent_id": 16,
+        "profile": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ],
+          "city": "Hyderabad"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4944.03
+      },
+      {
+        "intent_id": 17,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ],
+          "city": "Pune"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5425.21
+      },
+      {
+        "intent_id": 18,
+        "profile": {
+          "diet": "veg",
+          "allergens": [],
+          "city": "Chennai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5268.62
+      },
+      {
+        "intent_id": 19,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ],
+          "city": "Bengaluru"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4448.24
+      },
+      {
+        "intent_id": 20,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ],
+          "city": "Mumbai"
+        },
+        "ok": true,
+        "restaurant_count": 2,
+        "latency_ms": 4896.42
+      },
+      {
+        "intent_id": 21,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ],
+          "city": "Delhi"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4765.02
+      },
+      {
+        "intent_id": 22,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [],
+          "city": "Hyderabad"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4840.89
+      },
+      {
+        "intent_id": 23,
+        "profile": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ],
+          "city": "Pune"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5202.18
+      },
+      {
+        "intent_id": 24,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ],
+          "city": "Chennai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5842.44
+      },
+      {
+        "intent_id": 25,
+        "profile": {
+          "diet": "veg",
+          "allergens": [],
+          "city": "Bengaluru"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4497.62
+      },
+      {
+        "intent_id": 26,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ],
+          "city": "Mumbai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5108.81
+      },
+      {
+        "intent_id": 27,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ],
+          "city": "Delhi"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5301.12
+      },
+      {
+        "intent_id": 28,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ],
+          "city": "Hyderabad"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4875.16
+      },
+      {
+        "intent_id": 29,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [],
+          "city": "Pune"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5170.28
+      },
+      {
+        "intent_id": 30,
+        "profile": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ],
+          "city": "Chennai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5196.66
+      },
+      {
+        "intent_id": 31,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ],
+          "city": "Bengaluru"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5910.05
+      },
+      {
+        "intent_id": 32,
+        "profile": {
+          "diet": "veg",
+          "allergens": [],
+          "city": "Mumbai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5116.46
+      },
+      {
+        "intent_id": 33,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ],
+          "city": "Delhi"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5122.43
+      },
+      {
+        "intent_id": 34,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ],
+          "city": "Hyderabad"
+        },
+        "ok": true,
+        "restaurant_count": 0,
+        "latency_ms": 4823.85
+      },
+      {
+        "intent_id": 35,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ],
+          "city": "Pune"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 4706.7
+      },
+      {
+        "intent_id": 36,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [],
+          "city": "Chennai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5038.54
+      },
+      {
+        "intent_id": 37,
+        "profile": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ],
+          "city": "Bengaluru"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 5343.54
+      },
+      {
+        "intent_id": 38,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ],
+          "city": "Mumbai"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 6678.41
+      },
+      {
+        "intent_id": 40,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ],
+          "city": "Hyderabad"
+        },
+        "ok": true,
+        "restaurant_count": 5,
+        "latency_ms": 7362.48
+      }
+    ]
+  }
+}

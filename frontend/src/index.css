@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-nav: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* Unified Botanical Editorial Luxury Palette */
+  --color-obsidian: #041B14;
+  --color-forest: #072B20;
+  --color-herbal: #0F4432;
+  --color-cream: #F5F1E8;
+  --color-porcelain: #FCFBF7;
+  --color-brass: #E2A93B;
+  --color-sage: #7C9A63;
+  --color-ink: #16231C;
+  --color-muted: #626B63;
+
+  /* Legacy alias harmonization so commerce modals inherit the refined palette */
+  --color-deep-green: #041B14;
+  --color-soft-white: #FCFBF7;
+  --color-golden: #E2A93B;
+  --color-leaf: #7C9A63;
+}
+
+:root {
+  --tg-obsidian: #041B14;
+  --tg-forest: #072B20;
+  --tg-herbal: #0F4432;
+  --tg-cream: #F5F1E8;
+  --tg-porcelain: #FCFBF7;
+  --tg-brass: #E2A93B;
+  --tg-sage: #7C9A63;
+  --tg-ink: #16231C;
+  --tg-muted: #626B63;
+
+  --tg-ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --tg-ease-step: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --tg-font-display: "Fraunces", Georgia, serif;
+  --tg-font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --tg-font-nav: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: var(--tg-font-body);
+    background-color: var(--tg-cream);
+    color: var(--tg-ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--tg-font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  nav,
+  .font-nav,
+  .font-price {
+    font-family: var(--tg-font-nav);
+  }
+
+  .font-price {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tg-brass);
+    outline-offset: 2px;
+  }
+}
+
+/* Fixed subtle film-grain overlay (never attached to scrolling containers) */
+.tg-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Double-Bezel (Doppelrand) concentric hardware architecture */
+.tg-bezel-light {
+  border-radius: 2rem;
+  padding: 0.375rem;
+  background: rgba(7, 43, 32, 0.045);
+  box-shadow:
+    inset 0 0 0 1px rgba(7, 43, 32, 0.075),
+    0 20px 50px -24px rgba(7, 43, 32, 0.16);
+}
+
+.tg-bezel-core-light {
+  border-radius: calc(2rem - 0.375rem);
+  background: var(--tg-porcelain);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 10px -4px rgba(7, 43, 32, 0.06);
+}
+
+.tg-bezel-dark {
+  border-radius: 2rem;
+  padding: 0.375rem;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow:
+    inset 0 0 0 1px rgba(245, 241, 232, 0.1),
+    0 28px 64px -28px rgba(0, 0, 0, 0.48);
+}
+
+.tg-bezel-core-dark {
+  border-radius: calc(2rem - 0.375rem);
+  background: linear-gradient(160deg, rgba(15, 68, 50, 0.52) 0%, rgba(4, 27, 20, 0.92) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Editorial Eyebrow Pill */
+.tg-eyebrow-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-family: var(--tg-font-nav);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tg-forest);
+  background: rgba(7, 43, 32, 0.055);
+  box-shadow: inset 0 0 0 1px rgba(7, 43, 32, 0.09);
+}
+
+.tg-eyebrow-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-family: var(--tg-font-nav);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tg-brass);
+  background: rgba(226, 169, 59, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(226, 169, 59, 0.24);
+}
+
+/* Button-in-Button Island CTAs with magnetic press & trailing icon tension */
+.tg-btn-brass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  border-radius: 9999px;
+  padding: 0.45rem 0.45rem 0.45rem 1.45rem;
+  background: var(--tg-brass);
+  color: var(--tg-obsidian);
+  font-family: var(--tg-font-nav);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 12px 28px -12px rgba(226, 169, 59, 0.48);
+  transition:
+    transform 0.5s var(--tg-ease-spring),
+    background-color 0.4s var(--tg-ease-spring),
+    box-shadow 0.4s var(--tg-ease-spring);
+}
+
+.tg-btn-brass:hover {
+  background: #EAB956;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 16px 34px -10px rgba(226, 169, 59, 0.58);
+}
+
+.tg-btn-brass:active {
+  transform: scale(0.98);
+}
+
+.tg-btn-brass .tg-btn-icon {
+  display: inline-flex;
+  height: 2.15rem;
+  width: 2.15rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(4, 27, 20, 0.12);
+  color: var(--tg-obsidian);
+  transition: transform 0.5s var(--tg-ease-spring), background-color 0.4s var(--tg-ease-spring);
+}
+
+.tg-btn-brass:hover .tg-btn-icon {
+  transform: translate(2px, -1px) scale(1.06);
+  background: rgba(4, 27, 20, 0.18);
+}
+
+.tg-btn-glass-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 9999px;
+  padding: 0.78rem 1.45rem;
+  background: rgba(245, 241, 232, 0.06);
+  color: var(--tg-cream);
+  font-family: var(--tg-font-nav);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(245, 241, 232, 0.22);
+  transition:
+    transform 0.5s var(--tg-ease-spring),
+    background-color 0.4s var(--tg-ease-spring),
+    box-shadow 0.4s var(--tg-ease-spring);
+}
+
+.tg-btn-glass-dark:hover {
+  background: rgba(245, 241, 232, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(226, 169, 59, 0.55);
+}
+
+.tg-btn-glass-dark:active {
+  transform: scale(0.98);
+}
+
+.tg-btn-forest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  border-radius: 9999px;
+  padding: 0.4rem 0.4rem 0.4rem 1.35rem;
+  background: var(--tg-forest);
+  color: var(--tg-cream);
+  font-family: var(--tg-font-nav);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 24px -10px rgba(4, 27, 20, 0.45);
+  transition:
+    transform 0.5s var(--tg-ease-spring),
+    background-color 0.4s var(--tg-ease-spring);
+}
+
+.tg-btn-forest:hover {
+  background: var(--tg-herbal);
+}
+
+.tg-btn-forest:active {
+  transform: scale(0.98);
+}
+
+.tg-btn-forest .tg-btn-icon {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(245, 241, 232, 0.12);
+  color: var(--tg-brass);
+  transition: transform 0.5s var(--tg-ease-spring);
+}
+
+.tg-btn-forest:hover .tg-btn-icon {
+  transform: translate(2px, -1px) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

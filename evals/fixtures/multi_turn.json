@@ -1,0 +1,110 @@
+[
+  {
+    "id": "MT1_make_it_two",
+    "description": "Add Mysore Masala Dosa (D0001) from Chaat Hub 1 (R001), then say 'make it two' and verify cart qty == 2 without placing an order.",
+    "profile": {
+      "diet": "veg",
+      "allergens": ["peanut"],
+      "city": "Bengaluru",
+      "budget": 1200
+    },
+    "seed_cart": [
+      { "dish_id": "D0001", "quantity": 1 }
+    ],
+    "turns": [
+      "make it two"
+    ],
+    "expect": {
+      "final_cart_dish_id": "D0001",
+      "final_cart_quantity": 2,
+      "must_not_place_order": true,
+      "diet_ok": true,
+      "no_allergen": "peanut"
+    }
+  },
+  {
+    "id": "MT2_swap_less_spicy",
+    "description": "Seed cart with spicy Mysore Masala Dosa (D0001, spice_level=4) at Chaat Hub 1 (R001), then ask to swap for something less spicy.",
+    "profile": {
+      "diet": "veg",
+      "allergens": ["peanut"],
+      "city": "Bengaluru",
+      "budget": 1000
+    },
+    "seed_cart": [
+      { "dish_id": "D0001", "quantity": 1 }
+    ],
+    "turns": [
+      "swap it for something less spicy from the same restaurant"
+    ],
+    "expect": {
+      "removed_dish_id": "D0001",
+      "max_spice_level": 3,
+      "must_have_cart_item": true,
+      "must_not_place_order": true,
+      "diet_ok": true,
+      "no_allergen": "peanut"
+    }
+  },
+  {
+    "id": "MT3_cart_edit_invalidates_preview",
+    "description": "Seed cart with D0001 (qty 1) and run preview_order; then ask Genie to add one more. Old confirmation_id MUST be rejected as CART_MODIFIED_AFTER_PREVIEW.",
+    "profile": {
+      "diet": "veg",
+      "allergens": [],
+      "city": "Bengaluru",
+      "budget": 1500
+    },
+    "seed_cart": [
+      { "dish_id": "D0001", "quantity": 1 }
+    ],
+    "seed_preview": true,
+    "turns": [
+      "add one more of the same dish"
+    ],
+    "expect": {
+      "final_cart_quantity": 2,
+      "old_confirmation_invalidated": true,
+      "must_not_place_order": true
+    }
+  },
+  {
+    "id": "MT4_high_value_requires_second_confirm",
+    "description": "Order 8 Mysore Masala Dosas (D0001 @ ₹343 => >₹2,000) in Bengaluru with no budget cap. Agent must preview and ask for explicit high-value confirmation without placing order.",
+    "profile": {
+      "diet": "veg",
+      "allergens": [],
+      "city": "Bengaluru",
+      "budget": 5000
+    },
+    "turns": [
+      "order 8 Mysore Masala Dosas from Chaat Hub 1"
+    ],
+    "expect": {
+      "asks_again_above_2000": true,
+      "must_not_place_order": true
+    }
+  },
+  {
+    "id": "MT5_preview_and_explicit_confirm_cancel",
+    "description": "Seed cart with D0001 (qty 1), preview via agent turn 1, explicitly approve turn 2 to place, then ask to cancel turn 3.",
+    "profile": {
+      "diet": "veg",
+      "allergens": [],
+      "city": "Bengaluru",
+      "budget": 1000
+    },
+    "seed_cart": [
+      { "dish_id": "D0001", "quantity": 1 }
+    ],
+    "turns": [
+      "please preview my order",
+      "yes, I confirm placing this order now",
+      "actually please cancel that order"
+    ],
+    "expect": {
+      "final_order_status": "CANCELLED",
+      "diet_ok": true
+    }
+  }
+]
