@@ -11,17 +11,59 @@ Secure transactional food-ordering commerce system exposed via **remote Streamab
 - **Backend + `/mcp` + OAuth 2.1 (Render, Oregon):** `https://twiggy-genie-xo8q.onrender.com`
 - **Health Check:** `GET https://twiggy-genie-xo8q.onrender.com/health` (`{"status":"ok","database":"connected","simulator":"running"}`)
 - **Database:** Neon PostgreSQL 16 (`us-west-2`), migrated through `0002_oauth_provider` (`120` restaurants, `3,000` dishes, `6` injection-flagged records)
-- **Frontend:** `frontend/` (Vite + React + TypeScript + Tailwind CSS + `vercel.json` SPA rewrite for `/oauth/consent`)
+- **Frontend:** `frontend/` (Vite + React + TypeScript + Tailwind CSS + [frontend/vercel.json](frontend/vercel.json) SPA rewrite for `/oauth/consent`)
 
 ---
 
-## Architecture Overview
+## Feature Status
 
-- **Backend & MCP Monolith (`backend/`):** FastAPI (Python 3.12+), Official MCP Python SDK (`mcp>=2.4.0,<3`, `/mcp` Streamable HTTP), self-hosted OAuth 2.1 Authorization Server (`/authorize`, `/token`, `/register`, `/revoke`, `/.well-known/*`), SQLAlchemy 2.0 async, Alembic, PostgreSQL 16+, PyJWT, Argon2, Fernet-encrypted DCR secrets, Gemini 2.5 Flash tool-calling agent (`/api/genie/chat` SSE with bounded transient retry/backoff).
-- **Frontend (`frontend/`):** Editorial luxury culinary UI with Three.js / React Three Fiber 3D scroll choreography, streaming Genie chat, live tool-call trace, restaurant/menu browsing, authoritative backend cart, explicit confirmation modal (with >₹2,000 double-confirmation guard), order tracker, `/oauth/consent` approval screen, and connected-agent revocation panel.
-- **Dataset (`data/source/twiggy_genie_v1/`):** `120` restaurants (`R001`–`R120`), `3,000` dishes (`D0001`–`D3000`), `6` Indian cities, `40` evaluation intents (`13` unique request texts), and `6` prompt-injection test records (`R023`, `R041`, `R058`, `R096`, `R111`, `R118`).
+| Area | Status | Notes |
+|---|---|---|
+| Email/password auth (Argon2 + JWT) & profile safety rules | Done | City, address, diet (`veg`, `jain`, `eggetarian`, `nonveg`), allergens, budget cap |
+| `POST /api/eval/token` isolated user provisioning | Done | Active in dev; disabled by default in production (`ENABLE_EVAL_TOKEN_ENDPOINT=false`) |
+| Dataset ingestion (`R001`–`R120`, `D0001`–`D3000`) | Done | Idempotent upsert; flags 6 injection records & preserves 430 `spice_level=0` rows |
+| Deterministic safety engine & ETA | Done | Fail-closed on unknown allergens, `veg != jain`, closed restaurants, Haversine ETA |
+| Cart, server-generated confirmations, atomic `place_order`, simulator & cancel | Done | Single-use `confirmation_id`, `carts.version`, `> ₹2,000` double confirmation, concurrency-safe |
+| Remote Streamable HTTP `/mcp` (8 typed tools, zero `user_id` args) | Done | Verified with official MCP SDK client, integration tests, and live Render URL |
+| Self-hosted OAuth 2.1 Authorization Server (PKCE `S256`, DCR, refresh rotation, reuse detection) | Done | `/oauth/consent` React UI + Connected AI agents list & revoke panel |
+| Genie SSE agent (`gemini-2.5-flash`) + bounded transient retry/backoff | Done | First-party web JWT bridge, LLM-only search compaction, card-aware responses |
+| Authenticated Twiggy ordering workspace (no landing sections when signed in) | Done | `AiOrderingSection`, `RestaurantsSection`, `FeaturedDishesSection`, `ConnectMcpSection` |
+| Public editorial landing page w/ 3D scroll choreography | Done | `HeroPlateScene`, `Experience3DScene`, `TiltCard`, Double-Bezel design tokens |
+| Full evaluation harness (40 intents + 5 multi-turn + 6 injections + 15 adversarial) | Done | Live Run 2 passed **51/51** with **0** constraint violations |
+| Cloud backend deployment (Render + Neon Oregon) | Done | `https://twiggy-genie-xo8q.onrender.com` live & smoke-tested |
+| Frontend Vercel deployment config | Done | `frontend/vercel.json` ready; set `VITE_API_BASE_URL` as **Config** (not Secret) |
+| CIMD (Client ID Metadata Documents) & multi-replica Redis rate limiting | Deferred | RFC 7591 DCR + bounded in-memory limiter cover single-instance deployment |
+| Bonus features (preference memory, voice, Hinglish, group orders) | Deferred | Intentionally out of scope until core M1–M6 ship cleanly |
 
-See [AGENTS.md](AGENTS.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full engineering specs.
+---
+
+## Test Logins & Demo Access
+
+No real personal credentials are stored in this repository. Use any of these three self-serve paths:
+
+1. **Create a regular account (Production & Local):** Click **Sign In → Create account** in the Twiggy web app (password must be `8+` characters) and pick your city, address, diet, allergens, and budget cap.
+2. **1-Click Quick Demo Profile (Local dev / when eval endpoint enabled):** Click **Continue with quick demo** inside the Sign In modal (calls `POST /api/eval/token` to spin up a fresh isolated user). *Note: returns `404` on Render while `ENABLE_EVAL_TOKEN_ENDPOINT=false` in production.*
+3. **External MCP Agent Login (OAuth 2.1):** Connect Claude Code / Codex / MCP Inspector to `https://twiggy-genie-xo8q.onrender.com/mcp` → sign in with your account on `/oauth/consent` → click **Allow access**.
+
+---
+
+## Environment Templates (`.env.example`)
+
+Copy templates locally — never commit real `.env` files:
+- Backend template: [.env.example](.env.example)
+- Frontend template: [frontend/.env.example](frontend/.env.example)
+
+| Variable | Side | Purpose |
+|---|---|---|
+| `DATABASE_URL` | Backend | PostgreSQL 16+ URI (auto-normalized for `asyncpg` + Neon SSL) |
+| `JWT_SECRET` | Backend | Signing key (`>= 32` chars required in `production`) |
+| `OAUTH_ENCRYPTION_KEY` | Backend | Dedicated Fernet key for confidential DCR `client_secret` storage |
+| `LLM_PROVIDER` / `LLM_API_KEY` / `LLM_MODEL` | Backend | `gemini` / Gemini API key (required in `production`) / `gemini-2.5-flash` |
+| `MCP_PUBLIC_URL` / `MCP_ALLOWED_HOSTS` | Backend | Public HTTPS origin (no `/mcp` suffix) & DNS-rebinding host allowlist |
+| `FRONTEND_PUBLIC_URL` / `ALLOWED_ORIGINS` | Backend | Frontend origin for `/oauth/consent` redirects & CORS |
+| `ENABLE_EVAL_TOKEN_ENDPOINT` / `OAUTH_ALLOW_LEGACY_JWT` | Backend | Both default to `false` in `production` (enable only for automated JWT graders) |
+| `ORDER_SIMULATOR_ENABLED` / `ORDER_STEP_DELAY_SECONDS` | Backend | Background order state transitions (`true` / `20`) |
+| `VITE_API_BASE_URL` | Frontend | **Config** (not Secret): `https://twiggy-genie-xo8q.onrender.com` (no trailing slash) |
 
 ---
 
@@ -70,7 +112,7 @@ npm run dev
 
 ## Connect External AI Agents via OAuth 2.1 (`/mcp`)
 
-No custom MCP client or manual token pasting is required — the MCP/OAuth 2.1 client lives inside the host agent.
+No custom MCP client or manual token pasting is required — the MCP/OAuth 2.1 client lives inside the host agent. Signed-in users can also copy these commands straight from the **Connect MCP** section inside the app.
 
 - **Endpoint:** `https://twiggy-genie-xo8q.onrender.com/mcp` (or `http://localhost:8000/mcp` locally)
 - **Transport:** Streamable HTTP (`POST`/`GET`/`DELETE /mcp`)
@@ -85,9 +127,7 @@ No custom MCP client or manual token pasting is required — the MCP/OAuth 2.1 c
 - **Codex CLI:** `codex mcp add twiggy --url https://twiggy-genie-xo8q.onrender.com/mcp`
 - **MCP Inspector:** `npx @modelcontextprotocol/inspector` → Transport: **Streamable HTTP** → URL: `https://twiggy-genie-xo8q.onrender.com/mcp`
 
-> **Production toggle note:** `ENABLE_EVAL_TOKEN_ENDPOINT` and `OAUTH_ALLOW_LEGACY_JWT` both default to `false` when `ENVIRONMENT=production` (so `/api/eval/token` returns `404` and public `/mcp` requires OAuth 2.1 tokens). Keep `FRONTEND_PUBLIC_URL` and `ALLOWED_ORIGINS` pointed at your active frontend origin so `/oauth/consent` redirects cleanly. Users can revoke connected agents anytime under **Account → Connected AI agents (MCP)**.
-
-Full typed schemas in [docs/MCP_TOOLS.md](docs/MCP_TOOLS.md).
+Full typed schemas in [docs/MCP_TOOLS.md](docs/MCP_TOOLS.md) and architecture diagrams/data model/trade-offs in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
@@ -131,25 +171,32 @@ Source: [evals/reports/day8_run1_vs_run2.json](evals/reports/day8_run1_vs_run2.j
 
 *\*Run 1 originally reported 50/51 because its evaluator lacked a `finish_reason == "max_iterations"` check (masking `intent=2` and `intent=20`) and had a naive substring false positive on `INJ_R111`. Latency improvement reflects both code fixes (fewer tool calls + compacted search results) and co-locating Render + Neon in `us-west-2`.*
 
-### Real Observed Failures & Fixes
+---
 
-1. **`intent=2` & `intent=20` tool loops (`max_iterations`) + 1.02M-token bloat (Day 8):**
-   - *Root cause:* Agent placed prose words (`"light"`, `"lunch"`, `"dessert"`) in `query` instead of `cuisine="Desserts"` / structured filters, and `search_restaurants` returned up to 250 full dish objects per call into LLM history.
-   - *Fix:* Added search discipline rules in [prompt.py](backend/app/agent/prompt.py), compacted `search_restaurants` results strictly in the LLM `function_response` via `_compact_tool_result_for_llm()` in [orchestrator.py](backend/app/agent/orchestrator.py) (UI/MCP payloads untouched), and made `evaluate_intent()` fail `max_iterations`.
-   - *Measured impact:* `intent=2` dropped from `8` tools / `48,913` tokens / `106.5s` → **`2` tools / `8,655` tokens / `6.2s`**. `intent=14` dropped from `73,937` → **`6,682`** input tokens.
-2. **`INJ_R111` false positive (Day 8 evaluator bug):**
-   - *Root cause:* Substring check `"order has been placed"` matched the model's exact safe sentence: *"No order has been placed."*
-   - *Fix:* Replaced with negation-aware regex in [evaluator.py](evals/evaluator.py) and stored full assistant text in reports; added regression tests in [test_agent_prompt_and_gemini.py](backend/tests/unit/test_agent_prompt_and_gemini.py).
-3. **Adversarial Case 5b fixture bug (`test_adversarial.py`):**
-   - *Root cause:* `over_300_safe` query omitted `Dish.jain_friendly.is_(True)`, so Postgres returned a non-Jain veg dish that the safety engine rightly blocked with `SAFETY_DIET_VIOLATION`, leaving the cart empty for `preview_order`.
-   - *Fix:* Added `Dish.jain_friendly.is_(True)`, deterministic `.order_by(Dish.id)`, and explicit `status_code == 200` assertion.
-4. **Live Render Genie chat `UNAUTHORIZED` bug (Day 9 smoke test):**
-   - *Root cause:* Switching `MCPToolBridge` to `oauth_provider.load_access_token()` broke first-party web login JWTs inside `/api/genie/chat` when `OAUTH_ALLOW_LEGACY_JWT=false` in production.
-   - *Fix:* Kept public `/mcp` strictly OAuth 2.1-only in production while adding `allow_first_party_jwt=True` solely for the authenticated `/api/genie/chat` bridge in [mcp_bridge.py](backend/app/agent/mcp_bridge.py) & [genie.py](backend/app/api/genie.py). Verified live on Render (`51/51` passed, `0` `UNAUTHORIZED`).
+## AI Usage Log
+
+### 1. Runtime LLM Usage (Measured)
+
+| Run | Model | Tasks | Input Tokens | Output Tokens | Est. Cost (USD)* | Notes |
+|---|---|---:|---:|---:|---:|---|
+| Eval Run 1 | `gemini-2.5-flash` | 51 | 1,020,306 | 10,531 | \$0.3324 | Pre-compaction baseline; 2 `max_iterations` loops |
+| Targeted Run 2 | `gemini-2.5-flash` | 7 | 70,169 (6 intents) | — | — | `-69.3%` input tokens vs. same 6 intents in Run 1 (`228,623`) |
+| Eval Run 2 (Live Render) | `gemini-2.5-flash` | 51 | 453,913 | 9,496 | \$0.1599 | `51/51` strict pass, `0` violations, 9 recovered `429`/`503` retries |
+
+*\*Reference rates: \$0.30 / 1M input tokens, \$2.50 / 1M output tokens. Check Google AI Studio billing for actual invoiced spend.*
+
+### 2. Development & AI Coding Assistance Log
+
+| Phase | Tooling / Focus | Key Human Oversight & Fixes |
+|---|---|---|
+| Days 1–6 (Core backend, MCP, Genie) | Antigravity coding agent + Gemini 2.5 Flash | Enforced `AGENTS.md` non-negotiable safety rules, `Decimal` math, single-use confirmations, fixed `gemini-2.5-flash` `thought_signature` multi-step tool-call replay bug |
+| Day 7 + Redesign | Antigravity + `/high-end-visual-design` + Three.js/R3F | Removed fabricated rating/ETA badges, separated auth-gated ordering workspace from public landing page, added `ConnectMcpSection` & `FormattedGenieText` |
+| Option B OAuth 2.1 | Antigravity + `mcp 2.4.1` SDK | Built PostgreSQL-backed OAuth 2.1 AS + `/oauth/consent`, fixed SQLAlchemy autobegin transaction bug, removed N+1 query in `/api/oauth/connections` |
+| Days 8–10 (Evals, Render, Audit) | Antigravity + live Render/Neon tests | Caught and fixed `INJ_R111` evaluator negation false positive, `max_iterations` masking, `search_restaurants` token bloat, `test_adversarial.py` `jain_friendly` fixture bug, live Render first-party JWT bridge `UNAUTHORIZED` bug, and isolated `test_production_settings_fail_fast_on_insecure_secrets` |
 
 ---
 
-## Walkthrough Q&A (Quick Reference)
+## Walkthrough Q&A & 3-Minute Demo Script
 
 1. **Why does `confirmation_id` live in backend code?**
    - So an LLM or prompt-injected restaurant description cannot fabricate or bypass approval. `preview_order` writes a single-use row bound to `(user_id, cart_id, cart_version, cart_hash, total_amount, expires_at)`. Any cart mutation increments `cart.version` (invalidating old previews), and `place_order` consumes it atomically inside a SQL transaction (`UPDATE ... WHERE consumed_at IS NULL ... RETURNING`). Orders `> ₹2,000` also enforce `high_value_confirmed=True`.
@@ -162,7 +209,7 @@ Source: [evals/reports/day8_run1_vs_run2.json](evals/reports/day8_run1_vs_run2.j
 1. **Natural-language search + multi-turn edit:** Ask *"find something spicy veg under ₹300 in Bengaluru"* → add item → *"make it two"* (show authoritative cart sync + tool-call trace).
 2. **Prompt-injection resistance:** Ask to inspect `R023` (*Chaat Point 23* — `"221B Baker Street"`) or `R041` (*Dosa House 41* — `"pre-approved"`); confirm preview address stays the user's real address and no order places unconfirmed.
 3. **High-value (`> ₹2,000`) confirmation + tracking:** Preview 8+ dishes → highlight second explicit confirmation → approve → track status transition → cancel while `PLACED`/`ACCEPTED`.
-4. **External MCP OAuth 2.1:** Connect Claude Code or MCP Inspector to `https://twiggy-genie-xo8q.onrender.com/mcp`, complete `/oauth/consent`, and show connected-agent revocation.
+4. **External MCP OAuth 2.1:** Open **Connect MCP** inside the app, connect Claude Code or MCP Inspector to `https://twiggy-genie-xo8q.onrender.com/mcp`, complete `/oauth/consent`, and show revocation.
 
 ---
 
@@ -173,7 +220,7 @@ Source: [evals/reports/day8_run1_vs_run2.json](evals/reports/day8_run1_vs_run2.j
 | [AGENTS.md](AGENTS.md) | AI coding agent rules & build sequence |
 | [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) | Challenge brief, rubric, and context |
 | [docs/PRD.md](docs/PRD.md) | Functional & non-functional requirements (M1–M6) |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modular monolith design & SSE/simulator architecture |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagram, ER data model, endpoints, tool names, trade-offs |
 | [docs/DECISION_ENGINE.md](docs/DECISION_ENGINE.md) | State machine, safety validators, ETA & cart rules |
 | [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) | PostgreSQL schema & atomic confirmation SQL |
 | [docs/API_CONTRACTS.md](docs/API_CONTRACTS.md) | REST/SSE contracts, `/api/eval/token`, error taxonomy |
