@@ -168,7 +168,10 @@ async def _run_mcp_tool[T](
     description=(
         "Search open restaurants and compliant dishes filtered by city, cuisine, dish/restaurant "
         "query, budget, minimum rating, max ETA minutes, and spice level (0-5). "
-        "User diet and allergen exclusions are enforced automatically from profile."
+        "Valid cuisines are culinary styles: Biryani, Chinese, Desserts, Healthy, North Indian, "
+        "Seafood, South Indian, Street Food (never pass 'veg' or dietary preferences in cuisine; "
+        "user diet and allergen exclusions are enforced automatically from profile). "
+        "Supports both substring and multi-word queries (e.g. 'biryani', 'veg biryani', 'dosa')."
     )
 )
 async def search_restaurants(

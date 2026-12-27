@@ -239,6 +239,21 @@ async def test_eval_token_closed_jain_cross_city_eta_and_relevance(
         top = biryani_search.json()["restaurants"][0]
         assert "biryani" in top["name"].lower() or "biryani" in top["cuisine"].lower()
 
+        veg_biryani_search = await api_client.get(
+            "/api/restaurants",
+            headers=headers,
+            params={"city": "Hyderabad", "query": "vegetarian biryani", "limit": 5},
+        )
+        assert veg_biryani_search.status_code == 200
+        veg_biryani_results = veg_biryani_search.json()["restaurants"]
+        assert len(veg_biryani_results) > 0
+        assert veg_biryani_results[0]["id"] == "R076"
+        assert all(
+            "biryani" in d["name"].lower()
+            for r in veg_biryani_results
+            for d in r["matching_dishes"]
+        )
+
         # 5. Canonical R001 menu + R023 prompt injection + 404 check
         menu_filtered = await api_client.get("/api/restaurants/R001/menu", headers=headers)
         assert menu_filtered.status_code == 200

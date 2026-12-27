@@ -156,7 +156,7 @@ async def test_mcp_client_end_to_end_lifecycle_and_safety() -> None:
                     props = (tool.input_schema or {}).get("properties", {})
                     assert "user_id" not in props
 
-                # search_restaurants
+                # search_restaurants (structured + multi-word veg biryani query)
                 search_res = await session_a.call_tool(
                     "search_restaurants",
                     {"min_spice_level": 3, "max_budget": 400, "limit": 5},
@@ -164,6 +164,19 @@ async def test_mcp_client_end_to_end_lifecycle_and_safety() -> None:
                 assert not search_res.is_error
                 search_data = _parse_tool_payload(search_res)
                 assert len(search_data["restaurants"]) > 0
+
+                multi_res = await session_a.call_tool(
+                    "search_restaurants",
+                    {"city": "Hyderabad", "query": "vegetarian biryani", "max_budget": 600, "limit": 5},
+                )
+                assert not multi_res.is_error
+                multi_data = _parse_tool_payload(multi_res)
+                assert len(multi_data["restaurants"]) > 0
+                assert all(
+                    d["veg_type"] == "veg" and "biryani" in d["name"].lower()
+                    for r in multi_data["restaurants"]
+                    for d in r["matching_dishes"]
+                )
 
                 # get_menu("R001")
                 menu_res = await session_a.call_tool("get_menu", {"restaurant_id": "R001"})
