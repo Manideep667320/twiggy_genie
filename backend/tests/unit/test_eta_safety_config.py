@@ -67,20 +67,27 @@ def test_allergen_validator_fails_closed_and_detects_conflicts() -> None:
     assert ok and code is None and conflicts == []
 
 
-def test_production_settings_fail_fast_on_insecure_secrets() -> None:
+def test_production_settings_fail_fast_on_insecure_secrets(monkeypatch) -> None:
+    monkeypatch.delenv("JWT_SECRET", raising=False)
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+
     with pytest.raises(ValidationError):
-        Settings(environment="production", llm_api_key="test-key")
+        Settings(_env_file=None, environment="production", llm_api_key="test-key")
 
     with pytest.raises(ValidationError):
         Settings(
+            _env_file=None,
             environment="production",
             jwt_secret="a" * 32,
             llm_api_key="",
         )
 
     valid = Settings(
+        _env_file=None,
         environment="production",
         jwt_secret="a" * 32,
         llm_api_key="real-gemini-key",
     )
     assert valid.environment == "production"
+    assert valid.eval_token_endpoint_enabled is False
+    assert valid.legacy_jwt_allowed_on_mcp is False

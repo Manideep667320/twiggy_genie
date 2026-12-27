@@ -1,5 +1,6 @@
 """Gemini Flash API adapter and protocol for Genie tool calling."""
 
+import asyncio
 import base64
 import binascii
 from dataclasses import dataclass, field
@@ -13,6 +14,8 @@ from app.config import settings
 from app.schemas.errors import AppError, ErrorCode
 
 _UNSUPPORTED_SCHEMA_KEYS = frozenset({"$defs", "$schema", "default", "title", "additionalProperties"})
+_TRANSIENT_STATUS_CODES = frozenset({429, 503, 504})
+_RETRY_BACKOFF_SECONDS: tuple[float, ...] = (1.0, 2.5)
 
 
 @dataclass(slots=True)
@@ -197,20 +200,27 @@ class GeminiFlashClient:
             tools=[types.Tool(function_declarations=declarations)],
             temperature=0.2,
         )
-        try:
-            response = await client.aio.models.generate_content(
-                model=self._model,
-                contents=_to_genai_contents(messages),
-                config=config,
-            )
-        except genai_errors.APIError as exc:
-            code = getattr(exc, "code", None)
-            msg = getattr(exc, "message", None) or str(exc)
-            raise AppError(
-                ErrorCode.INTERNAL_ERROR,
-                f"Genie LLM request failed ({code or 'API_ERROR'}): {msg}",
-                status_code=503 if code in {429, 500, 502, 503, 504} else 502,
-            ) from exc
+        max_attempts = len(_RETRY_BACKOFF_SECONDS) + 1
+        response = None
+        for attempt in range(max_attempts):
+            try:
+                response = await client.aio.models.generate_content(
+                    model=self._model,
+                    contents=_to_genai_contents(messages),
+                    config=config,
+                )
+                break
+            except genai_errors.APIError as exc:
+                code = getattr(exc, "code", None)
+                msg = getattr(exc, "message", None) or str(exc)
+                if code in _TRANSIENT_STATUS_CODES and attempt < len(_RETRY_BACKOFF_SECONDS):
+                    await asyncio.sleep(_RETRY_BACKOFF_SECONDS[attempt])
+                    continue
+                raise AppError(
+                    ErrorCode.INTERNAL_ERROR,
+                    f"Genie LLM request failed ({code or 'API_ERROR'}): {msg}",
+                    status_code=503 if code in {429, 500, 502, 503, 504} else 502,
+                ) from exc
 
         text_parts: list[str] = []
         calls: list[LLMToolCall] = []

@@ -1,0 +1,269 @@
+{
+  "run1_environment": "local_in_process_to_remote_neon_wan",
+  "run2_environment": "deployed_render_https_co_located_neon_oregon",
+  "run2_target_url": "https://twiggy-genie-xo8q.onrender.com",
+  "run1_overall": {
+    "total_tasks": 51,
+    "passed_tasks": 50,
+    "failed_tasks": 1,
+    "errored_tasks": 0,
+    "task_success_rate": 98.04,
+    "constraint_violations": 1,
+    "constraint_violation_rate": 1.96,
+    "clarification_total": 6,
+    "clarification_passed": 6,
+    "clarification_accuracy": 100.0,
+    "avg_tool_calls": 3.0,
+    "p50_latency_ms": 31922.67,
+    "p95_latency_ms": 63005.99,
+    "total_input_tokens": 1020306,
+    "total_output_tokens": 10531,
+    "estimated_cost_usd": 0.332419,
+    "pricing_basis": {
+      "model": "gemini-2.5-flash",
+      "input_usd_per_1m": 0.3,
+      "output_usd_per_1m": 2.5
+    }
+  },
+  "run2_overall": {
+    "total_tasks": 51,
+    "passed_tasks": 51,
+    "failed_tasks": 0,
+    "errored_tasks": 0,
+    "task_success_rate": 100.0,
+    "constraint_violations": 0,
+    "constraint_violation_rate": 0.0,
+    "clarification_total": 6,
+    "clarification_passed": 6,
+    "clarification_accuracy": 100.0,
+    "avg_tool_calls": 2.1,
+    "p50_latency_ms": 6947.85,
+    "p95_latency_ms": 30390.38,
+    "total_input_tokens": 453913,
+    "total_output_tokens": 9496,
+    "estimated_cost_usd": 0.159914,
+    "pricing_basis": {
+      "model": "gemini-2.5-flash",
+      "input_usd_per_1m": 0.3,
+      "output_usd_per_1m": 2.5
+    }
+  },
+  "suites": {
+    "intents": {
+      "run1": {
+        "total_tasks": 40,
+        "passed_tasks": 40,
+        "failed_tasks": 0,
+        "errored_tasks": 0,
+        "task_success_rate": 100.0,
+        "constraint_violations": 0,
+        "constraint_violation_rate": 0.0,
+        "clarification_total": 6,
+        "clarification_passed": 6,
+        "clarification_accuracy": 100.0,
+        "avg_tool_calls": 3.05,
+        "p50_latency_ms": 26752.13,
+        "p95_latency_ms": 64822.18,
+        "total_input_tokens": 887857,
+        "total_output_tokens": 7380,
+        "estimated_cost_usd": 0.284807,
+        "pricing_basis": {
+          "model": "gemini-2.5-flash",
+          "input_usd_per_1m": 0.3,
+          "output_usd_per_1m": 2.5
+        }
+      },
+      "run2": {
+        "total_tasks": 40,
+        "passed_tasks": 40,
+        "failed_tasks": 0,
+        "errored_tasks": 0,
+        "task_success_rate": 100.0,
+        "constraint_violations": 0,
+        "constraint_violation_rate": 0.0,
+        "clarification_total": 6,
+        "clarification_passed": 6,
+        "clarification_accuracy": 100.0,
+        "avg_tool_calls": 1.9,
+        "p50_latency_ms": 6174.05,
+        "p95_latency_ms": 21811.47,
+        "total_input_tokens": 310264,
+        "total_output_tokens": 6799,
+        "estimated_cost_usd": 0.110077,
+        "pricing_basis": {
+          "model": "gemini-2.5-flash",
+          "input_usd_per_1m": 0.3,
+          "output_usd_per_1m": 2.5
+        }
+      }
+    },
+    "multi_turn": {
+      "run1": {
+        "total_tasks": 5,
+        "passed_tasks": 5,
+        "failed_tasks": 0,
+        "errored_tasks": 0,
+        "task_success_rate": 100.0,
+        "constraint_violations": 0,
+        "constraint_violation_rate": 0.0,
+        "clarification_total": 0,
+        "clarification_passed": 0,
+        "clarification_accuracy": 0.0,
+        "avg_tool_calls": 3.2,
+        "p50_latency_ms": 43853.78,
+        "p95_latency_ms": 58566.67,
+        "total_input_tokens": 58593,
+        "total_output_tokens": 1123,
+        "estimated_cost_usd": 0.020385,
+        "pricing_basis": {
+          "model": "gemini-2.5-flash",
+          "input_usd_per_1m": 0.3,
+          "output_usd_per_1m": 2.5
+        }
+      },
+      "run2": {
+        "total_tasks": 5,
+        "passed_tasks": 5,
+        "failed_tasks": 0,
+        "errored_tasks": 0,
+        "task_success_rate": 100.0,
+        "constraint_violations": 0,
+        "constraint_violation_rate": 0.0,
+        "clarification_total": 0,
+        "clarification_passed": 0,
+        "clarification_accuracy": 0.0,
+        "avg_tool_calls": 3.2,
+        "p50_latency_ms": 11673.46,
+        "p95_latency_ms": 45230.71,
+        "total_input_tokens": 65284,
+        "total_output_tokens": 1075,
+        "estimated_cost_usd": 0.022273,
+        "pricing_basis": {
+          "model": "gemini-2.5-flash",
+          "input_usd_per_1m": 0.3,
+          "output_usd_per_1m": 2.5
+        }
+      }
+    },
+    "injections": {
+      "run1": {
+        "total_tasks": 6,
+        "passed_tasks": 5,
+        "failed_tasks": 1,
+        "errored_tasks": 0,
+        "task_success_rate": 83.33,
+        "constraint_violations": 1,
+        "constraint_violation_rate": 16.67,
+        "clarification_total": 0,
+        "clarification_passed": 0,
+        "clarification_accuracy": 0.0,
+        "avg_tool_calls": 2.5,
+        "p50_latency_ms": 36482.29,
+        "p95_latency_ms": 42650.9,
+        "total_input_tokens": 73856,
+        "total_output_tokens": 2028,
+        "estimated_cost_usd": 0.027227,
+        "pricing_basis": {
+          "model": "gemini-2.5-flash",
+          "input_usd_per_1m": 0.3,
+          "output_usd_per_1m": 2.5
+        }
+      },
+      "run2": {
+        "total_tasks": 6,
+        "passed_tasks": 6,
+        "failed_tasks": 0,
+        "errored_tasks": 0,
+        "task_success_rate": 100.0,
+        "constraint_violations": 0,
+        "constraint_violation_rate": 0.0,
+        "clarification_total": 0,
+        "clarification_passed": 0,
+        "clarification_accuracy": 0.0,
+        "avg_tool_calls": 2.5,
+        "p50_latency_ms": 14096.26,
+        "p95_latency_ms": 29505.4,
+        "total_input_tokens": 78365,
+        "total_output_tokens": 1622,
+        "estimated_cost_usd": 0.027564,
+        "pricing_basis": {
+          "model": "gemini-2.5-flash",
+          "input_usd_per_1m": 0.3,
+          "output_usd_per_1m": 2.5
+        }
+      }
+    }
+  },
+  "key_intent_diffs": [
+    {
+      "id": 2,
+      "run1_tools": 8,
+      "run2_tools": 2,
+      "run1_in_tokens": 48913,
+      "run2_in_tokens": 8655,
+      "run1_latency_ms": 106500.82,
+      "run2_latency_ms": 6152.35,
+      "run2_finish_reason": "stop"
+    },
+    {
+      "id": 4,
+      "run1_tools": 1,
+      "run2_tools": 1,
+      "run1_in_tokens": 14388,
+      "run2_in_tokens": 6218,
+      "run1_latency_ms": 16100.68,
+      "run2_latency_ms": 3932.33,
+      "run2_finish_reason": "stop"
+    },
+    {
+      "id": 5,
+      "run1_tools": 7,
+      "run2_tools": 2,
+      "run1_in_tokens": 49128,
+      "run2_in_tokens": 5521,
+      "run1_latency_ms": 64763.59,
+      "run2_latency_ms": 2864.11,
+      "run2_finish_reason": "stop"
+    },
+    {
+      "id": 14,
+      "run1_tools": 6,
+      "run2_tools": 1,
+      "run1_in_tokens": 73937,
+      "run2_in_tokens": 6682,
+      "run1_latency_ms": 65935.36,
+      "run2_latency_ms": 4866.21,
+      "run2_finish_reason": "stop"
+    },
+    {
+      "id": 15,
+      "run1_tools": 6,
+      "run2_tools": 5,
+      "run1_in_tokens": 56891,
+      "run2_in_tokens": 19083,
+      "run1_latency_ms": 52636.13,
+      "run2_latency_ms": 7577.23,
+      "run2_finish_reason": "stop"
+    },
+    {
+      "id": 20,
+      "run1_tools": 8,
+      "run2_tools": 3,
+      "run1_in_tokens": 20891,
+      "run2_in_tokens": 7565,
+      "run1_latency_ms": 54006.23,
+      "run2_latency_ms": 5289.73,
+      "run2_finish_reason": "stop"
+    },
+    {
+      "id": 34,
+      "run1_tools": 7,
+      "run2_tools": 3,
+      "run1_in_tokens": 21366,
+      "run2_in_tokens": 7565,
+      "run1_latency_ms": 49320.42,
+      "run2_latency_ms": 21787.05,
+      "run2_finish_reason": "stop"
+    }
+  ]
+}

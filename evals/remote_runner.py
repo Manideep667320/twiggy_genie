@@ -380,13 +380,17 @@ async def run_remote_eval(args: argparse.Namespace) -> int:
                 snap = await _fetch_remote_snapshot(client, token, address)
                 if old_conf_id is not None:
                     replay = await client.post(
-                        "/api/orders/place",
+                        "/api/orders",
                         headers=headers,
                         json={"confirmation_id": old_conf_id},
                     )
-                    snap["old_confirmation_rejected_code"] = (
-                        None if replay.status_code == 201 else replay.json().get("error_code")
-                    )
+                    if replay.status_code == 201:
+                        snap["old_confirmation_rejected_code"] = None
+                    else:
+                        try:
+                            snap["old_confirmation_rejected_code"] = replay.json().get("error_code")
+                        except ValueError:
+                            snap["old_confirmation_rejected_code"] = f"HTTP_{replay.status_code}"
 
                 ev = evaluate_multi_turn(
                     fixture=fx,

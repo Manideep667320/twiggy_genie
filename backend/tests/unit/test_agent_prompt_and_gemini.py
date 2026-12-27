@@ -270,3 +270,42 @@ async def test_mcp_bridge_first_party_jwt_fallback_in_production_mode(monkeypatc
         assert allowed["ok"] is True
         assert allowed["data"] == {"items": []}
         call_mock.assert_awaited_once_with("view_cart", {})
+
+
+async def test_gemini_client_retries_transient_429_then_succeeds(monkeypatch) -> None:
+    """Transient 429/503 APIError retries with bounded backoff and returns cleanly on recovery."""
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    from google.genai import errors as genai_errors
+
+    sleep_mock = AsyncMock()
+    monkeypatch.setattr("app.agent.gemini_client.asyncio.sleep", sleep_mock)
+
+    err_429 = genai_errors.APIError(429, {"error": {"message": "Rate limited"}})
+    ok_response = SimpleNamespace(
+        candidates=[
+            SimpleNamespace(
+                finish_reason="STOP",
+                content=SimpleNamespace(parts=[SimpleNamespace(text="Hello!", function_call=None, thought=False)]),
+            )
+        ],
+        usage_metadata=SimpleNamespace(prompt_token_count=10, candidates_token_count=5),
+    )
+
+    client = GeminiFlashClient(api_key="dummy-key", model="gemini-2.5-flash")
+    generate_mock = AsyncMock(side_effect=[err_429, ok_response])
+    client._client = SimpleNamespace(
+        aio=SimpleNamespace(models=SimpleNamespace(generate_content=generate_mock))
+    )
+
+    result = await client.generate_turn(
+        system_instruction="sys",
+        messages=[{"role": "user", "parts": [{"type": "text", "text": "hi"}]}],
+        tool_schemas=[],
+    )
+    assert result.text == "Hello!"
+    assert result.input_tokens == 10
+    assert result.output_tokens == 5
+    assert generate_mock.await_count == 2
+    sleep_mock.assert_awaited_once_with(1.0)
