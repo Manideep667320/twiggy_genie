@@ -39,65 +39,75 @@ export function FinalCtaFooter() {
 
   return (
     <footer className="relative overflow-x-clip bg-[#041B14] text-[#F5F1E8]">
-      {/* Monumental Double-Bezel Closing CTA */}
-      <section aria-labelledby="final-cta-heading" className="px-5 pt-24 pb-16 sm:px-8 sm:pt-32">
-        <div className="mx-auto max-w-6xl">
-          <div className="tg-bezel-dark">
-            <div className="tg-bezel-core-dark relative overflow-hidden px-6 py-16 text-center sm:px-14 sm:py-24">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-[#0F4432]/55 blur-3xl"
-              />
+      {/* Monumental Double-Bezel Closing CTA (Public Landing Only) */}
+      {!token && (
+        <section aria-labelledby="final-cta-heading" className="px-5 pt-24 pb-16 sm:px-8 sm:pt-32">
+          <div className="mx-auto max-w-6xl">
+            <div className="tg-bezel-dark">
+              <div className="tg-bezel-core-dark relative overflow-hidden px-6 py-16 text-center sm:px-14 sm:py-24">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-[#0F4432]/55 blur-3xl"
+                />
 
-              <div className="relative mx-auto max-w-3xl">
-                <span className="tg-eyebrow-dark">
-                  <Sparkles className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
-                  Ready When You Are
-                </span>
+                <div className="relative mx-auto max-w-3xl">
+                  <span className="tg-eyebrow-dark">
+                    <Sparkles className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+                    Ready When You Are
+                  </span>
 
-                <h2
-                  id="final-cta-heading"
-                  className="font-display mt-6 text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.01] font-medium tracking-[-0.032em] text-[#F5F1E8]"
-                >
-                  Your next favourite meal is one{' '}
-                  <em className="font-normal text-[#E2A93B] italic">conversation</em>{' '}
-                  away.
-                </h2>
-
-                <p className="mx-auto mt-6 max-w-xl text-sm leading-[1.72] text-[#F5F1E8]/70 sm:text-base">
-                  Browse curated kitchens on Twiggy or describe your exact dietary
-                  preferences, budget, and craving to Twiggy Genie.
-                </p>
-
-                <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                  <button
-                    type="button"
-                    onClick={handleStartExploring}
-                    className="tg-btn-brass"
+                  <h2
+                    id="final-cta-heading"
+                    className="font-display mt-6 text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.01] font-medium tracking-[-0.032em] text-[#F5F1E8]"
                   >
-                    <span>Start Exploring</span>
-                    <span className="tg-btn-icon" aria-hidden="true">
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                    </span>
-                  </button>
+                    Your next favourite meal is one{' '}
+                    <em className="font-normal text-[#E2A93B] italic">conversation</em>{' '}
+                    away.
+                  </h2>
 
-                  <button
-                    type="button"
-                    onClick={handleOrderWithGenie}
-                    className="tg-btn-glass-dark"
-                  >
-                    Order with Twiggy Genie
-                  </button>
+                  <p className="mx-auto mt-6 max-w-xl text-sm leading-[1.72] text-[#F5F1E8]/70 sm:text-base">
+                    Browse curated kitchens on Twiggy or describe your exact dietary
+                    preferences, budget, and craving to Twiggy Genie.
+                  </p>
+
+                  <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+                    <button
+                      type="button"
+                      onClick={handleStartExploring}
+                      className="tg-btn-brass"
+                    >
+                      <span>Start Exploring</span>
+                      <span className="tg-btn-icon" aria-hidden="true">
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleOrderWithGenie}
+                      className="tg-btn-glass-dark"
+                    >
+                      Order with Twiggy Genie
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Clean Editorial 3-Column Index Footer */}
-      <div className="mx-auto max-w-7xl px-5 pt-10 pb-14 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 border-t border-[#F5F1E8]/10 pt-12 sm:grid-cols-2 lg:grid-cols-12">
+      {/* Clean Editorial Index Footer */}
+      <div
+        className={`mx-auto max-w-7xl px-5 pb-14 sm:px-8 ${
+          token ? 'pt-14 sm:pt-16' : 'pt-10'
+        }`}
+      >
+        <div
+          className={`grid grid-cols-1 gap-10 pt-10 sm:grid-cols-2 lg:grid-cols-12 ${
+            token ? '' : 'border-t border-[#F5F1E8]/10 pt-12'
+          }`}
+        >
           <div className="lg:col-span-5">
             <a
               href={token ? '#ai-assistant' : '#home'}
@@ -118,35 +128,55 @@ export function FinalCtaFooter() {
 
           <div className="lg:col-span-2">
             <h3 className="font-nav text-[10px] font-bold tracking-[0.2em] text-[#E2A93B] uppercase">
-              Explore
+              {token ? 'Workspace' : 'Explore'}
             </h3>
             <ul className="font-nav mt-4 space-y-2.5 text-sm text-[#F5F1E8]/72">
-              {!token && (
-                <li>
-                  <a href="#home" className="transition-colors hover:text-[#F5F1E8]">
-                    Home
-                  </a>
-                </li>
+              {token ? (
+                <>
+                  <li>
+                    <a href="#ai-assistant" className="transition-colors hover:text-[#F5F1E8]">
+                      Twiggy Genie
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#restaurants" className="transition-colors hover:text-[#F5F1E8]">
+                      Restaurants
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#featured" className="transition-colors hover:text-[#F5F1E8]">
+                      Featured Dishes
+                    </a>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    <a href="#home" className="transition-colors hover:text-[#F5F1E8]">
+                      Home
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#explore" className="transition-colors hover:text-[#F5F1E8]">
+                      Categories
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#experience" className="transition-colors hover:text-[#F5F1E8]">
+                      Culinary Craft
+                    </a>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={handleOrderWithGenie}
+                      className="cursor-pointer text-left transition-colors hover:text-[#F5F1E8]"
+                    >
+                      Twiggy Genie
+                    </button>
+                  </li>
+                </>
               )}
-              <li>
-                <a href="#explore" className="transition-colors hover:text-[#F5F1E8]">
-                  Categories
-                </a>
-              </li>
-              <li>
-                <a href="#experience" className="transition-colors hover:text-[#F5F1E8]">
-                  Culinary Craft
-                </a>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={handleOrderWithGenie}
-                  className="cursor-pointer text-left transition-colors hover:text-[#F5F1E8]"
-                >
-                  Twiggy Genie
-                </button>
-              </li>
             </ul>
           </div>
 
@@ -171,7 +201,7 @@ export function FinalCtaFooter() {
 
           <div className="lg:col-span-2">
             <h3 className="font-nav text-[10px] font-bold tracking-[0.2em] text-[#E2A93B] uppercase">
-              Policies
+              Account
             </h3>
             <ul className="font-nav mt-4 space-y-2.5 text-sm text-[#F5F1E8]/72">
               <li>
@@ -183,21 +213,20 @@ export function FinalCtaFooter() {
                   Dietary Profile
                 </button>
               </li>
-              <li>
-                <a href="#how-it-works" className="transition-colors hover:text-[#F5F1E8]">
-                  Safety Rules
-                </a>
-              </li>
-              <li>
-                <a href="#preview-highlights" className="transition-colors hover:text-[#F5F1E8]">
-                  Privacy Notice
-                </a>
-              </li>
-              <li>
-                <a href="#how-it-works" className="transition-colors hover:text-[#F5F1E8]">
-                  Terms
-                </a>
-              </li>
+              {!token && (
+                <>
+                  <li>
+                    <a href="#how-it-works" className="transition-colors hover:text-[#F5F1E8]">
+                      Safety Rules
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#preview-highlights" className="transition-colors hover:text-[#F5F1E8]">
+                      Privacy Notice
+                    </a>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
         </div>

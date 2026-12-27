@@ -235,25 +235,34 @@ function TwiggyAppShell() {
       )}
 
       <main id="main-content">
-        <HeroSection />
-        {token && (
-          <AiOrderingSection
-            onOpenCheckout={() => setCheckoutModalOpen(true)}
-            onOpenMenu={(restaurantId) =>
-              setActiveMenuRestaurantId(restaurantId)
-            }
-          />
+        {token ? (
+          <>
+            <AiOrderingSection
+              onOpenCheckout={() => setCheckoutModalOpen(true)}
+              onOpenMenu={(restaurantId) =>
+                setActiveMenuRestaurantId(restaurantId)
+              }
+            />
+            <RestaurantsSection
+              onOpenMenu={(restaurantId) =>
+                setActiveMenuRestaurantId(restaurantId)
+              }
+            />
+            <FeaturedDishesSection
+              onOpenMenu={(restaurantId) =>
+                setActiveMenuRestaurantId(restaurantId)
+              }
+            />
+          </>
+        ) : (
+          <>
+            <HeroSection />
+            <CategoriesSection />
+            <WhyTwiggySection />
+            <ExperienceSection />
+            <TestimonialsSection />
+          </>
         )}
-        <CategoriesSection />
-        <FeaturedDishesSection
-          onOpenMenu={(restaurantId) => setActiveMenuRestaurantId(restaurantId)}
-        />
-        <WhyTwiggySection />
-        <RestaurantsSection
-          onOpenMenu={(restaurantId) => setActiveMenuRestaurantId(restaurantId)}
-        />
-        <ExperienceSection />
-        <TestimonialsSection />
         <FinalCtaFooter />
       </main>
 

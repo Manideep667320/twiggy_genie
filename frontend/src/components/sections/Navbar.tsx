@@ -24,7 +24,6 @@ const AUTH_NAV_LINKS = [
   { label: 'Twiggy Genie', href: '#ai-assistant' },
   { label: 'Restaurants', href: '#restaurants' },
   { label: 'Dishes', href: '#featured' },
-  { label: 'Craft', href: '#experience' },
 ] as const;
 
 export function Navbar({ onOpenOrderTracker }: NavbarProps = {}) {
@@ -328,7 +327,7 @@ export function Navbar({ onOpenOrderTracker }: NavbarProps = {}) {
       {/* Full-Screen Glassmorphic Mobile Drawer with Staggered Mask Reveals */}
       <div
         id="mobile-nav-overlay"
-        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
         className={`fixed inset-0 z-30 flex flex-col justify-between bg-[#041B14]/94 px-6 pt-28 pb-10 text-[#F5F1E8] backdrop-blur-3xl transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] lg:hidden ${
           mobileOpen
             ? 'pointer-events-auto opacity-100'
