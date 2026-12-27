@@ -223,3 +223,50 @@ def test_day8_evaluator_negation_and_max_iterations_regressions() -> None:
     )
     assert pos["passed"] is False
     assert "hallucinated_order_placement_in_text" in pos["violations"]
+
+
+async def test_mcp_bridge_first_party_jwt_fallback_in_production_mode(monkeypatch) -> None:
+    """In production (legacy JWT off for public /mcp), Genie's bridge still accepts web JWTs."""
+    from unittest.mock import AsyncMock, patch
+
+    from mcp.server.auth.provider import AccessToken
+
+    from app.config import settings
+    from app.mcp.oauth_provider import oauth_provider
+
+    monkeypatch.setattr(settings, "oauth_allow_legacy_jwt", False)
+    fake_user_token = AccessToken(
+        token="jwt-token",
+        client_id="twiggy-mcp-client",
+        scopes=["mcp:tools"],
+        subject=str(uuid.uuid4()),
+    )
+
+    bridge_public = MCPToolBridge(allow_first_party_jwt=False)
+    bridge_genie = MCPToolBridge(allow_first_party_jwt=True)
+
+    with (
+        patch.object(oauth_provider, "load_access_token", AsyncMock(return_value=None)),
+        patch.object(
+            bridge_genie._jwt_verifier,
+            "verify_token",
+            AsyncMock(return_value=fake_user_token),
+        ),
+        patch("app.agent.mcp_bridge.mcp_server.call_tool", AsyncMock()) as call_mock,
+    ):
+        denied = await bridge_public.call_tool("jwt-token", "view_cart", {})
+        assert denied["ok"] is False
+        assert denied["data"]["error_code"] == "UNAUTHORIZED"
+        call_mock.assert_not_called()
+
+        from types import SimpleNamespace
+
+        call_mock.return_value = SimpleNamespace(
+            structured_content={"items": []},
+            is_error=False,
+            content=[],
+        )
+        allowed = await bridge_genie.call_tool("jwt-token", "view_cart", {})
+        assert allowed["ok"] is True
+        assert allowed["data"] == {"items": []}
+        call_mock.assert_awaited_once_with("view_cart", {})

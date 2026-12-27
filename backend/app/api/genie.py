@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agent.gemini_client import GeminiFlashClient, LLMClientProtocol
+from app.agent.mcp_bridge import MCPToolBridge
 from app.agent.orchestrator import get_or_create_conversation, stream_genie_turn
 from app.auth.security import get_current_user
 from app.db import get_db_session
@@ -50,6 +51,8 @@ async def genie_chat(
     user_id = current_user.id
     raw_token = credentials.credentials
 
+    bridge = MCPToolBridge(allow_first_party_jwt=True)
+
     async def event_stream() -> AsyncGenerator[str, None]:
         async for event_name, event_data in stream_genie_turn(
             conversation_id=conv_id,
@@ -57,6 +60,7 @@ async def genie_chat(
             bearer_token=raw_token,
             user_message=payload.message,
             llm_client=llm_client,
+            mcp_bridge=bridge,
         ):
             yield _format_sse(event_name, event_data)
 

@@ -7,6 +7,7 @@ from mcp.server.auth.middleware.auth_context import auth_context_var
 from mcp.server.auth.middleware.bearer_auth import AuthenticatedUser
 from mcp.server.mcpserver.exceptions import ToolError
 
+from app.mcp.auth import TwiggyTokenVerifier
 from app.mcp.oauth_provider import oauth_provider
 from app.mcp.server import mcp_server
 from app.schemas.errors import ErrorCode
@@ -14,6 +15,10 @@ from app.schemas.errors import ErrorCode
 
 class MCPToolBridge:
     """Executes MCP tools strictly through mcp_server with bearer token authentication."""
+
+    def __init__(self, *, allow_first_party_jwt: bool = False) -> None:
+        self._allow_first_party_jwt = allow_first_party_jwt
+        self._jwt_verifier = TwiggyTokenVerifier()
 
     async def list_tool_schemas(self) -> list[dict[str, Any]]:
         """Return tool metadata and JSON schemas directly from mcp_server."""
@@ -35,6 +40,10 @@ class MCPToolBridge:
     ) -> dict[str, Any]:
         """Authenticate token and execute an MCP tool via mcp_server.call_tool."""
         access_token = await oauth_provider.load_access_token(bearer_token)
+        # First-party /api/genie/chat sessions authenticate via web login JWTs;
+        # keep public /mcp strictly OAuth-only in production unless explicitly enabled.
+        if access_token is None and self._allow_first_party_jwt:
+            access_token = await self._jwt_verifier.verify_token(bearer_token)
         if access_token is None:
             return {
                 "ok": False,
